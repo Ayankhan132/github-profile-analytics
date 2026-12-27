@@ -1,0 +1,42 @@
+/* Clean print stylesheet isolating the Share Summary Card */
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1f2328 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  header,
+  footer,
+  [role='status'],
+  .skip-link {
+    display: none !important;
+  }
+
+  body.print-summary-only main > *:not(#share-summary-section) {
+    display: none !important;
+  }
+
+  #share-summary-card {
+    box-shadow: none !important;
+    border: 1px solid #d0d7de !important;
+    background: #ffffff !important;
+    color: #1f2328 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    max-width: 100% !important;
+  }
+
+  .share-card-actions {
+    display: none !important;
+  }
+}

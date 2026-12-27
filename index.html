@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DevPulse turns any public GitHub profile into visual analytics — top languages, repository health scores, star velocity, activity trends, and a shareable summary card."
+    />
+    <meta property="og:title" content="DevPulse — GitHub Profile & Repo Analytics Dashboard" />
+    <meta
+      property="og:description"
+      content="Analyze any public GitHub username or explore instant demo profiles with interactive charts, repo health scores, and shareable summaries."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>DevPulse — GitHub Profile &amp; Repo Analytics</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('devpulse:theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia &&
+                  window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#f6f8fa' : '#0d1117');
+          }
+        } catch (_err) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
