@@ -42,7 +42,7 @@ export function HealthSummaryPanel({
 
       {/* Ring + Verdict */}
       <div className="mb-5 flex flex-col items-center gap-4 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 sm:flex-row">
-        <div className="relative h-28 w-28 shrink-0">
+        <div className="relative h-24 w-24 shrink-0">
           <svg
             viewBox="0 0 120 120"
             className="h-full w-full -rotate-90"
@@ -54,8 +54,8 @@ export function HealthSummaryPanel({
               cy="60"
               r={radius}
               fill="none"
-              stroke="var(--bg-hover)"
-              strokeWidth="10"
+              stroke="var(--border-subtle)"
+              strokeWidth="7"
             />
             <circle
               cx="60"
@@ -63,19 +63,19 @@ export function HealthSummaryPanel({
               r={radius}
               fill="none"
               stroke={gradeColor}
-              strokeWidth="10"
-              strokeLinecap="round"
+              strokeWidth="7"
+              strokeLinecap="butt"
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}
-              style={{ transition: 'stroke-dashoffset 0.6s ease-out' }}
+              style={{ transition: 'stroke-dashoffset 0.5s ease-out' }}
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="font-mono-data text-2xl font-bold leading-none text-[var(--text-primary)] tabular-nums">
+            <span className="font-mono-data text-2xl font-semibold leading-none text-[var(--text-primary)] tabular-nums">
               {health.overallScore}
             </span>
             <span
-              className="mt-1 font-mono-data text-xs font-bold tracking-wide"
+              className="mt-1 font-mono-data text-[10px] font-semibold uppercase tracking-wider"
               style={{ color: gradeColor }}
             >
               GRADE {health.grade}
@@ -84,7 +84,7 @@ export function HealthSummaryPanel({
         </div>
 
         <div className="min-w-0 text-center sm:text-left">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Overall Assessment
           </p>
           <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">

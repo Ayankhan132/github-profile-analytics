@@ -1,4 +1,3 @@
-import { Code2, FolderGit2, GitFork, ShieldCheck, Star } from 'lucide-react';
 import { formatCompactNumber } from '../../lib/format';
 import { HealthBadge } from '../health/HealthBadge';
 import type { KpiMetrics } from '../../types/github';
@@ -11,17 +10,14 @@ export function KpiGrid({ kpis }: KpiGridProps) {
   return (
     <section
       aria-label="Key profile metrics"
-      className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5"
+      className="dp-surface grid grid-cols-2 divide-x divide-y divide-[var(--border-subtle)] overflow-hidden md:grid-cols-3 lg:grid-cols-5 lg:divide-y-0"
     >
       {/* Total Stars */}
-      <article className="dp-surface flex flex-col justify-between p-4 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)]">
-        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-secondary)]">
-          <span>Total Stars</span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--status-demo-soft)]">
-            <Star className="h-3.5 w-3.5 text-[var(--status-demo)]" aria-hidden="true" />
-          </span>
-        </div>
-        <p className="mt-2 font-mono-data text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
+      <article className="flex flex-col justify-between p-4 sm:p-5">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Total Stars
+        </span>
+        <p className="mt-2 font-mono-data text-2xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums">
           {formatCompactNumber(kpis.totalStars)}
         </p>
         <p className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
@@ -30,14 +26,11 @@ export function KpiGrid({ kpis }: KpiGridProps) {
       </article>
 
       {/* Total Forks */}
-      <article className="dp-surface flex flex-col justify-between p-4 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)]">
-        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-secondary)]">
-          <span>Total Forks</span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)]">
-            <GitFork className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-          </span>
-        </div>
-        <p className="mt-2 font-mono-data text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
+      <article className="flex flex-col justify-between p-4 sm:p-5">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Total Forks
+        </span>
+        <p className="mt-2 font-mono-data text-2xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums">
           {formatCompactNumber(kpis.totalForks)}
         </p>
         <p className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
@@ -46,14 +39,11 @@ export function KpiGrid({ kpis }: KpiGridProps) {
       </article>
 
       {/* Original Repos */}
-      <article className="dp-surface flex flex-col justify-between p-4 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)]">
-        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-secondary)]">
-          <span>Original Repos</span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--status-live-soft)]">
-            <FolderGit2 className="h-3.5 w-3.5 text-[var(--status-live)]" aria-hidden="true" />
-          </span>
-        </div>
-        <p className="mt-2 font-mono-data text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
+      <article className="flex flex-col justify-between p-4 sm:p-5">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Original Repos
+        </span>
+        <p className="mt-2 font-mono-data text-2xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums">
           {formatCompactNumber(kpis.originalRepoCount)}
         </p>
         <p className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
@@ -62,15 +52,12 @@ export function KpiGrid({ kpis }: KpiGridProps) {
       </article>
 
       {/* Avg Health Score */}
-      <article className="dp-surface flex flex-col justify-between p-4 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)]">
-        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-secondary)]">
-          <span>Avg Health Score</span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--status-live-soft)]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[var(--grade-a)]" aria-hidden="true" />
-          </span>
-        </div>
+      <article className="flex flex-col justify-between p-4 sm:p-5">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Avg Health Score
+        </span>
         <div className="mt-2 flex items-center gap-2">
-          <p className="font-mono-data text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
+          <p className="font-mono-data text-2xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums">
             {kpis.avgHealthScore}
           </p>
           <span className="text-xs text-[var(--text-muted)]">/100</span>
@@ -82,22 +69,19 @@ export function KpiGrid({ kpis }: KpiGridProps) {
       </article>
 
       {/* Top Language */}
-      <article className="dp-surface col-span-2 flex flex-col justify-between p-4 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)] md:col-span-1">
-        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-secondary)]">
-          <span>Top Language</span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)]">
-            <Code2 className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-          </span>
-        </div>
+      <article className="col-span-2 flex flex-col justify-between p-4 sm:p-5 md:col-span-1">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Top Language
+        </span>
         {kpis.topLanguage ? (
           <>
             <div className="mt-2 flex items-center gap-2 min-w-0">
               <span
-                className="h-3 w-3 shrink-0 rounded-full ring-2 ring-[var(--border-subtle)]"
+                className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
                 style={{ backgroundColor: kpis.topLanguage.color }}
                 aria-hidden="true"
               />
-              <p className="truncate text-xl font-bold tracking-tight text-[var(--text-primary)]">
+              <p className="truncate font-mono-data text-xl font-semibold tracking-tight text-[var(--text-primary)]">
                 {kpis.topLanguage.language}
               </p>
             </div>
@@ -108,7 +92,7 @@ export function KpiGrid({ kpis }: KpiGridProps) {
           </>
         ) : (
           <>
-            <p className="mt-2 text-xl font-bold text-[var(--text-muted)]">None</p>
+            <p className="mt-2 text-xl font-semibold text-[var(--text-muted)]">None</p>
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">
               No primary languages detected
             </p>

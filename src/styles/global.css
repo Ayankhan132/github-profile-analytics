@@ -20,8 +20,6 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-canvas);
-    background-image: var(--canvas-glow);
-    background-repeat: no-repeat;
     color: var(--text-primary);
     overflow-x: clip;
   }
@@ -87,8 +85,6 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--surface-highlight);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .dp-surface-elevated {

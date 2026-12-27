@@ -5,20 +5,20 @@ import {
   Cpu,
   Database,
   Globe,
+  Info,
   Laptop,
   Layers,
   ShieldCheck,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 
 type TabId = 'overview' | 'scoring' | 'local' | 'tech';
 
 const TABS: { id: TabId; label: string }[] = [
-  { id: 'overview', label: 'How It Works' },
-  { id: 'scoring', label: 'Health Score Formula' },
-  { id: 'local', label: 'Run on Laptop / Mobile' },
-  { id: 'tech', label: 'Tech & Privacy' },
+  { id: 'overview', label: 'Methodology' },
+  { id: 'scoring', label: 'Scoring Rubric' },
+  { id: 'local', label: 'Local / Offline Use' },
+  { id: 'tech', label: 'Stack & Privacy' },
 ];
 
 const REPO_SCORE_ROWS = [
@@ -67,28 +67,31 @@ export function HowItWorksPanel() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            Appendix
+          </p>
           <h2
             id="how-it-works-heading"
-            className="text-lg font-bold tracking-tight text-[var(--text-primary)]"
+            className="mt-0.5 text-base font-semibold tracking-tight text-[var(--text-primary)]"
           >
-            How DevPulse Works
+            How This Report Works
           </h2>
           <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            Runs 100% locally in your own browser on laptop or mobile — zero backend server, zero tracking, zero load on anyone else.
+            Runs 100% locally in your own browser on laptop or mobile — zero backend server, zero tracking, zero load on the author.
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--status-live)_35%,transparent)] bg-[var(--status-live-soft)] px-3 py-1 text-[11px] font-semibold text-[var(--status-live-text)]">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-data text-[10px] font-semibold uppercase tracking-wider text-[var(--status-live-text)]">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          100% Client-Side
+          Client-Side Only
         </span>
       </div>
 
-      {/* Tabs */}
+      {/* Underline Report Tabs */}
       <div
         role="tablist"
         aria-label="How DevPulse works sections"
-        className="no-scrollbar mt-4 flex flex-nowrap gap-1.5 overflow-x-auto border-b border-[var(--border-subtle)] pb-3 sm:flex-wrap"
+        className="no-scrollbar mt-4 flex flex-nowrap gap-5 overflow-x-auto border-b border-[var(--border-subtle)] sm:flex-wrap"
       >
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -99,10 +102,10 @@ export function HowItWorksPanel() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition active:scale-[0.98] ${
+              className={`-mb-px shrink-0 cursor-pointer border-b-2 pb-2.5 text-xs font-medium transition ${
                 isActive
-                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                  ? 'border-[var(--text-primary)] text-[var(--text-primary)]'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {tab.label}
@@ -116,11 +119,14 @@ export function HowItWorksPanel() {
         {activeTab === 'overview' ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="dp-surface-elevated p-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)]">
-                <Globe className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="font-mono-data text-[10px] font-semibold uppercase tracking-wider">
+                  Step 01
+                </span>
               </div>
-              <h3 className="mt-3 text-sm font-semibold text-[var(--text-primary)]">
-                1. Direct From Your Browser
+              <h3 className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+                Direct Browser Request
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 When you enter a GitHub username, your own phone or laptop calls GitHub&apos;s public API directly. Nothing passes through any custom server.
@@ -128,11 +134,14 @@ export function HowItWorksPanel() {
             </div>
 
             <div className="dp-surface-elevated p-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--status-live-soft)]">
-                <Cpu className="h-4 w-4 text-[var(--status-live)]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="font-mono-data text-[10px] font-semibold uppercase tracking-wider">
+                  Step 02
+                </span>
               </div>
-              <h3 className="mt-3 text-sm font-semibold text-[var(--text-primary)]">
-                2. Computed On Your Device
+              <h3 className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+                Audited On Your Device
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 All charts, language breakdowns, velocity stats, and 0–100 health scores are calculated locally in JavaScript right on your device.
@@ -140,14 +149,17 @@ export function HowItWorksPanel() {
             </div>
 
             <div className="dp-surface-elevated p-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--status-demo-soft)]">
-                <Database className="h-4 w-4 text-[var(--status-demo)]" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                <Database className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="font-mono-data text-[10px] font-semibold uppercase tracking-wider">
+                  Step 03
+                </span>
               </div>
-              <h3 className="mt-3 text-sm font-semibold text-[var(--text-primary)]">
-                3. Cached + Offline Fallback
+              <h3 className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+                Local Cache &amp; Fallback
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Profiles are cached in your browser&apos;s <code className="font-mono-data">localStorage</code> for 15 minutes (24h stale fallback) and switch to demo mode if you&apos;re offline or rate-limited.
+                Profiles are cached in your browser&apos;s <code className="font-mono-data">localStorage</code> for 15 minutes (24h stale fallback) and switch to demo mode if offline or rate-limited.
               </p>
             </div>
           </div>
@@ -267,7 +279,7 @@ export function HowItWorksPanel() {
                 </p>
               </div>
               <div className="mt-3 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                <Info className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
                 <span>Tip: Use <strong>Share → Add to Home Screen</strong> on your phone to use it like a native app.</span>
               </div>
             </div>

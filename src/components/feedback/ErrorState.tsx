@@ -1,4 +1,4 @@
-import { AlertTriangle, RotateCcw, SearchX, Sparkles } from 'lucide-react';
+import { AlertTriangle, FileText, RotateCcw, SearchX } from 'lucide-react';
 import { DEMO_PROFILES } from '../../data/demoProfiles';
 import type { ApiError } from '../../types/github';
 
@@ -70,7 +70,7 @@ export function ErrorState({
 
       <div className="mt-7 border-t border-[var(--border-subtle)] pt-5">
         <p className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-          <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+          <FileText className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
           Or explore a built-in demo profile
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">

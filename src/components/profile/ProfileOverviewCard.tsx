@@ -69,12 +69,12 @@ export function ProfileOverviewCard({ user }: ProfileOverviewCardProps) {
               src={user.avatar_url}
               alt={`${user.name || user.login}'s avatar`}
               onError={() => setFailedAvatarUrl(user.avatar_url)}
-              className="h-16 w-16 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] object-cover ring-2 ring-[var(--accent-soft)] sm:h-24 sm:w-24"
+              className="h-16 w-16 shrink-0 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] object-cover sm:h-20 sm:w-20"
             />
           ) : (
             <div
               aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-xl font-bold text-[var(--accent)] ring-2 ring-[var(--accent-soft)] sm:h-24 sm:w-24 sm:text-2xl"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono-data text-lg font-semibold text-[var(--text-primary)] sm:h-20 sm:w-20 sm:text-xl"
             >
               {getInitials(user.name, user.login)}
             </div>
@@ -87,21 +87,21 @@ export function ProfileOverviewCard({ user }: ProfileOverviewCardProps) {
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <h1
                 id="profile-overview-heading"
-                className="text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+                className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl"
               >
                 {user.name || user.login}
               </h1>
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+              <span className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono-data text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
                 {isOrg ? (
-                  <Building2 className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                  <Building2 className="h-3 w-3 text-[var(--text-muted)]" aria-hidden="true" />
                 ) : (
-                  <UserIcon className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                  <UserIcon className="h-3 w-3 text-[var(--text-muted)]" aria-hidden="true" />
                 )}
                 {user.type}
               </span>
             </div>
 
-            <p className="mt-0.5 font-mono-data text-xs text-[var(--accent)] sm:text-sm">
+            <p className="mt-0.5 font-mono-data text-xs text-[var(--text-muted)] sm:text-sm">
               @{user.login}
             </p>
           </div>
