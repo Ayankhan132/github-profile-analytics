@@ -9,8 +9,14 @@ export function Footer() {
           <span className="font-semibold text-[var(--text-secondary)]">DevPulse</span>
           <span>— GitHub Profile &amp; Repository Analytics Dashboard</span>
         </div>
-        <p>
-          Powered by GitHub REST API v3 · Zero-backend client architecture · Automatic offline demo fallback
+        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <span>
+            Powered by GitHub REST API v3 · Runs 100% in your browser · Zero backend
+          </span>
+          <span aria-hidden="true">·</span>
+          <a href="#how-it-works" className="font-medium text-[var(--accent)] hover:underline">
+            How it works
+          </a>
         </p>
       </div>
     </footer>

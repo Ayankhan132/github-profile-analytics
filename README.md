@@ -14,6 +14,21 @@
 
 Recruiters, teammates, and open-source maintainers often spend minutes clicking through dozens of repositories just to understand what a developer builds and how well their projects are maintained. **DevPulse** connects directly to the live GitHub REST API v3 from the browser—zero backend, zero OAuth, zero API keys—and transforms any public profile into clear, actionable analytics in seconds. When offline or rate-limited, it seamlessly falls back to cached snapshots or curated built-in demo profiles so the dashboard is always ready to explore.
 
+## 100% Client-Side (Zero Server Load)
+
+Every visitor runs DevPulse **directly inside their own laptop or mobile browser**:
+
+- **No backend server & zero load on the author** — All API calls, charts, caching, and 0–100 health score calculations happen locally on the visitor's own device.
+- **No login, no API keys, no tracking** — Cached snapshots stay strictly inside each visitor's own browser `localStorage` (max 15 entries).
+- **Run on a laptop locally:**
+  ```bash
+  git clone https://github.com/Ayankhan132/github-profile-analytics.git
+  cd github-profile-analytics
+  npm install
+  npm run dev
+  ```
+- **Use on mobile:** Deploy via the included **GitHub Pages** workflow (`.github/workflows/deploy.yml`). Visitors download the static HTML/JS/CSS once and run everything locally in their phone browser (they can even tap **Share → Add to Home Screen**).
+
 ---
 
 ## Features

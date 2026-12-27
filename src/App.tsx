@@ -5,6 +5,7 @@ import { TopReposChart } from './components/charts/TopReposChart';
 import { DashboardSkeleton } from './components/feedback/DashboardSkeleton';
 import { ErrorState } from './components/feedback/ErrorState';
 import { HealthSummaryPanel } from './components/health/HealthSummaryPanel';
+import { HowItWorksPanel } from './components/info/HowItWorksPanel';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { StatusBanner } from './components/layout/StatusBanner';
@@ -201,6 +202,9 @@ export default function App() {
             />
           </>
         ) : null}
+
+        {/* Always-available explanation of how DevPulse runs locally */}
+        <HowItWorksPanel />
       </main>
 
       <Footer />
